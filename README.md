@@ -19,6 +19,12 @@
 
 [简体中文说明是主文档](./README.zh-CN.md)。This is a focused fork of [agalwood/Motrix](https://github.com/agalwood/Motrix) v2.4.2 for Windows, adding ED2K link admission and an engine that actually speaks eD2k. It is the Windows sibling of [motrix-ed2k (macOS)](https://github.com/a2109246162-tech/motrix-ed2k); the ED2K logic is identical, only the platform-specific bootstrap injection differs (macOS uses a shell wrapper, Windows injects in `Aria2ConfigBuilder.buildArgs`).
 
+| Edition | Platform | ED2K | Best for |
+| --- | --- | --- | --- |
+| [macOS 12 Edition](https://github.com/a2109246162-tech/motrix-macos12) | macOS 12 | ❌ | Monterey users who want the original Motrix feature set |
+| [ED2K Edition (macOS)](https://github.com/a2109246162-tech/motrix-ed2k) | macOS 12 | ✅ | Monterey users who need ED2K links |
+| **ED2K Edition (Windows)** (this repo) | Windows 10/11 | ✅ | Windows users who need ED2K links, sharing and contribution stats |
+
 ## Features
 
 | Feature | Status |
@@ -42,6 +48,11 @@ Windows 10/11 x64; a network that permits eD2k traffic. Download a Windows build
 Paste an `ed2k://|file|...|/` link into **New Task → Links**. The name comes from the link, is saved as `<name>.motrix` while incomplete, and is renamed back on completion. For sharing, keep **Settings → BitTorrent → ED2K 分享** enabled, then right-click an ED2K task and pick a slider value (0 stop, 0.5 default, 1–10x, unlimited). The file is never deleted when the ratio is reached.
 
 Speed depends entirely on live sources; a cold hash stays at 0 B/s in any open client. Run `python ed2k-engine\diagnose.py` for live RPC status. Forward TCP 4662 / UDP 4672 for a chance at HighID.
+
+## Safety and compliance
+
+- Please only download content you are entitled to obtain; example links in this repository are for format testing only.
+- The bundled aria2-next engine is GPL-2.0; source availability for distributed builds is documented in [`THIRD_PARTY_NOTICES.md`](./THIRD_PARTY_NOTICES.md). Motrix and this fork's patches are MIT.
 
 ## Build from source
 
